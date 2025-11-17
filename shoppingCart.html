@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>购物车 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{background:#f3f3f3}
+  .wrap{display:flex;gap:24px;padding:24px 40px;max-width:1200px;margin:auto}
+  /* 左侧商品列表 */
+  .left{flex:1}
+  .card{background:#fff;border-radius:6px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .item{display:flex;align-items:center;gap:12px}
+  .item input[type=checkbox]{width:18px;height:18px}
+  .item img{width:100px;height:100px;object-fit:cover;border-radius:4px}
+  .info{flex:1}
+  .name{font-size:15px;margin-bottom:6px}
+  .spec{font-size:13px;color:#666;margin-bottom:6px}
+  .price{color:#ff4d4f;font-size:17px;font-weight:600}
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper button{width:28px;height:28px;border:1px solid #d9d9d9;background:#fff;border-radius:4px;cursor:pointer}
+  .stepper input{width:48px;height:28px;text-align:center;border:1px solid #d9d9d9;border-radius:4px}
+  .del{margin-left:12px;color:#999;cursor:pointer}
+  /* 右侧结算 */
+  .right{width:320px}
+  .summary{background:#fff;border-radius:6px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .summary h4{margin-bottom:12px;font-weight:500}
+  .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px}
+  .total{font-size:20px;color:#ff4d4f;font-weight:600}
+  .checkout{width:100%;height:48px;border:0;border-radius:4px;background:#1677ff;color:#fff;font-size:16px;cursor:pointer;margin-top:16px}
+  /* 底部 sticky 栏 */
+  .sticky{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 40px;box-shadow:0 -2px 8px rgba(0,0,0,.06);justify-content:space-between;align-items:center}
+  @media(max-width:768px){.wrap{flex-direction:column}.right{display:none}.sticky{display:flex}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 左侧商品列表 -->
+  <section class="left">
+    <div class="card">
+      <label><input type="checkbox" class="selectAll" onchange="toggleAll(this)"> 全选</label>
+    </div>
+    <div class="card item-card">
+      <div class="item">
+        <input type="checkbox" class="itemCheck">
+        <img src="https://via.placeholder.com/100x100" alt="">
+        <div class="info">
+          <div class="name">示例商品 1</div>
+          <div class="spec">颜色：黑；尺码：XL</div>
+          <div class="price">¥199</div>
+        </div>
+        <div class="stepper">
+          <button onclick="changeQty(this,-1)">-</button>
+          <input value="1">
+          <button onclick="changeQty(this,1)">+</button>
+        </div>
+        <div class="del" onclick="removeItem(this)">删除</div>
+      </div>
+    </div>
+    <!-- 复制卡片可继续添加 -->
+  </section>
+
+  <!-- 右侧结算 -->
+  <aside class="right">
+    <div class="summary">
+      <h4>订单摘要</h4>
+      <div class="row"><span>商品小计</span><span id="subTotal">¥199</span></div>
+      <div class="row"><span>运费</span><span>¥0</span></div>
+      <div class="row total"><span>合计</span><span id="total">¥199</span></div>
+      <button class="checkout" onclick="location.href='checkout.html'">去结算</button>
+    </div>
+  </aside>
+</div>
+
+<!-- 手机端底部 sticky -->
+<div class="sticky">
+  <label><input type="checkbox" class="selectAll" onchange="toggleAll(this)"> 全选</label>
+  <div>
+    <span>合计：</span><span id="stickyTotal" style="color:#ff4d4f;font-size:18px;font-weight:600">¥199</span>
+  </div>
+  <button class="checkout" style="width:auto;padding:0 24px" onclick="location.href='checkout.html'">去结算</button>
+</div>
+
+<script>
+  function toggleAll(chk){
+    document.querySelectorAll('.itemCheck, .selectAll').forEach(c=>c.checked=chk.checked);
+    calcTotal();
+  }
+  function changeQty(btn,delta){
+    const input=btn.parentElement.querySelector('input');
+    input.value=Math.max(1,parseInt(input.value)+delta);
+    calcTotal();
+  }
+  function removeItem(btn){
+    btn.closest('.item-card').remove();
+    calcTotal();
+  }
+  function calcTotal(){
+    const prices=[...document.querySelectorAll('.item')].map(row=>{
+      const chk=row.querySelector('.itemCheck');
+      if(!chk.checked) return 0;
+      const price=parseInt(row.querySelector('.price').textContent.replace('¥',''));
+      const qty=parseInt(row.querySelector('.stepper input').value);
+      return price*qty;
+    });
+    const total=prices.reduce((a,b)=>a+b,0);
+    document.getElementById('subTotal').textContent=document.getElementById('total').textContent=document.getElementById('stickyTotal').textContent=`¥${total}`;
+  }
+  document.addEventListener('change',calcTotal);
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>分类管理 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{display:flex;height:100vh;background:#f3f3f3}
+  aside{width:200px;background:#001529;display:flex;flex-direction:column}
+  .logo{height:64px;line-height:64px;text-align:center;color:#fff;font-size:20px;font-weight:600}
+  nav{flex:1;padding:8px 0}
+  nav a{display:flex;align-items:center;gap:8px;padding:12px 20px;color:hsla(0,0%,100%,.65);text-decoration:none;font-size:14px;transition:color .2s}
+  nav a:hover,nav a.active{color:#fff;background:#1677ff}
+  main{flex:1;display:flex;flex-direction:column}
+  header{height:64px;background:#fff;padding:0 24px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .breadcrumb{font-size:14px;color:#666}
+  .content{flex:1;padding:24px;overflow-y:auto;display:flex;gap:24px}
+  /* 左侧树 */
+  .tree-card{width:280px;background:#fff;border-radius:6px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tree-tool{display:flex;gap:8px;margin-bottom:12px}
+  .tree-tool button{height:28px;padding:0 12px;border:1px solid #d9d9d9;background:#fff;border-radius:4px;font-size:13px;cursor:pointer}
+  .tree{font-size:14px}
+  .node{padding:6px 0 6px 20px;cursor:pointer;position:relative}
+  .node:hover{background:#f0f7ff}
+  .node.selected{background:#1677ff;color:#fff}
+  .node:before{content:'📁';margin-right:6px}
+  /* 右侧详情 */
+  .detail-card{flex:1;background:#fff;border-radius:6px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .detail-card h4{margin-bottom:16px;font-weight:500}
+  .form{max-width:480px}
+  .form .row{margin-bottom:16px}
+  label{font-size:14px;color:#666;margin-bottom:4px;display:block}
+  input,select{width:100%;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px}
+  .actions{text-align:right;margin-top:24px}
+  .btn{height:36px;padding:0 16px;border:0;border-radius:4px;font-size:14px;cursor:pointer}
+  .btn-primary{background:#1677ff;color:#fff}
+  .btn-secondary{background:#fff;border:1px solid #d9d9d9;margin-right:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">EPS Admin</div>
+  <nav>
+    <a href="adminMain.html">📊 仪表盘</a>
+    <a class="active" href="adminProductList.html">📦 商品管理</a>
+    <a href="adminOrderList.html">📋 订单管理</a>
+    <a href="adminUserList.html">👥 用户管理</a>
+    <a href="adminSalesReport.html">📈 销售报表</a>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <div class="breadcrumb">商品管理 / 分类管理</div>
+  </header>
+
+  <div class="content">
+    <!-- 左侧树 -->
+    <div class="tree-card">
+      <div class="tree-tool">
+        <button onclick="addNode()">+ 新增</button>
+        <button onclick="editNode()">编辑</button>
+        <button onclick="delNode()">删除</button>
+      </div>
+      <div class="tree" id="tree">
+        <div class="node selected" data-id="1" onclick="selectNode(this)">📁 全部分类</div>
+        <div class="node" data-id="2" style="margin-left:20px" onclick="selectNode(this)">📁 数码</div>
+        <div class="node" data-id="3" style="margin-left:20px" onclick="selectNode(this)">📁 服饰</div>
+        <div class="node" data-id="4" style="margin-left:40px" onclick="selectNode(this)">📁 男装</div>
+        <div class="node" data-id="5" style="margin-left:40px" onclick="selectNode(this)">📁 女装</div>
+      </div>
+    </div>
+
+    <!-- 右侧详情 -->
+    <div class="detail-card">
+      <h4>分类信息</h4>
+      <form class="form" onsubmit="return save()">
+        <div class="row">
+          <label>分类名称 *</label>
+          <input id="name" value="全部分类" required>
+        </div>
+        <div class="row">
+          <label>上级分类</label>
+          <select id="parent">
+            <option value="">无</option>
+            <option>数码</option>
+            <option>服饰</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>排序</label>
+          <input id="sort" type="number" value="0" min="0">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" onclick="history.back()">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+let selectedEl=document.querySelector('.node.selected');
+function selectNode(el){
+  selectedEl?.classList.remove('selected');
+  el.classList.add('selected');
+  selectedEl=el;
+  // 回填表单
+  document.getElementById('name').value=el.textContent.replace('📁 ','');
+}
+function addNode(){
+  const name=prompt('请输入新分类名称：');
+  if(!name)return;
+  const div=document.createElement('div');
+  div.className='node';
+  div.style.marginLeft='20px';
+  div.textContent='📁 '+name;
+  div.dataset.id=Date.now();
+  div.onclick=function(){selectNode(this)};
+  selectedEl?.parentElement?.insertBefore(div,selectedEl.nextSibling);
+}
+function editNode(){
+  if(!selectedEl){alert('请先选择要编辑的分类');return;}
+  const newName=prompt('请输入新名称：',selectedEl.textContent.replace('📁 ',''));
+  if(newName)selectedEl.textContent='📁 '+newName;
+}
+function delNode(){
+  if(!selectedEl){alert('请先选择要删除的分类');return;}
+  if(confirm('确定删除该分类？'))selectedEl.remove();
+}
+function save(){
+  if(confirm('确定保存修改？')){
+    location.href='adminProductList.html';
+  }
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>订单支付 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{background:#f3f3f3;display:flex;align-items:center;justify-content:center;height:100vh}
+  .card{width:420px;background:#fff;border-radius:8px;padding:32px 24px;box-shadow:0 4px 12px rgba(0,0,0,.08);text-align:center}
+  .amount{font-size:32px;color:#ff4d4f;margin-bottom:8px}
+  .label{font-size:14px;color:#666;margin-bottom:24px}
+  .qr{width:200px;height:200px;margin:0 auto 16px;display:block;background:#fafafa;border:1px solid #f0f0f0;border-radius:4px}
+  .method{display:flex;gap:12px;justify-content:center;margin-bottom16px}
+  .method label{display:flex;align-items:center;gap:6px;font-size:14px}
+  .timer{font-size:13px;color:#999;margin-bottom20px}
+  .success{display:none;margin-top16px;padding:12px;background:#f6ffed;border:1px solid #b7eb8f;color:#52c41a;border-radius:4px}
+  .btn{width:100%;height:48px;border:0;border-radius:4px;background:#1677ff;color:#fff;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="amount">¥398.00</div>
+  <div class="label">请使用支付宝/微信扫码支付</div>
+  <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://example.com/pay/123" alt="扫码支付">
+  <div class="method">
+    <label><input type="radio" name="pay" checked>支付宝</label>
+    <label><input type="radio" name="pay">微信</label>
+  </div>
+  <div class="timer">剩余支付时间：<span id="timer">15:00</span></div>
+  <div class="success" id="success">✅ 支付成功，即将跳转...</div>
+  <button class="btn" id="submitBtn" onclick="simulatePay()">已完成支付</button>
+</div>
+
+<script>
+let sec=900;
+const timer=setInterval(()=>{
+  const m=String(Math.floor(sec/60)).padStart(2,'0');
+  const s=String(sec%60).padStart(2,'0');
+  document.getElementById('timer').textContent=`${m}:${s}`;
+  if(--sec<0){clearInterval(timer);alert('支付超时，请重新下单');location.href='/';}
+},1000);
+function simulatePay(){
+  clearInterval(timer);
+  document.getElementById('success').style.display='block';
+  document.getElementById('submitBtn').disabled=true;
+  setTimeout(()=>location.href='orderList.html',1500);
+}
+</script>
+</body>
+</html>

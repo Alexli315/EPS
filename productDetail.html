@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>商品详情 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{background:#f3f3f3}
+  .wrap{display:flex;gap:40px;padding:32px 40px;max-width:1200px;margin:auto}
+  /* 左侧图库 */
+  .gallery{width:500px}
+  .main-img{width:500px;height:500px;object-fit:cover;border-radius:6px}
+  .thumb-list{display:flex;gap:8px;margin-top:12px}
+  .thumb{width:80px;height:80px;object-fit:cover;border:2px solid transparent;border-radius:4px;cursor:pointer}
+  .thumb.active{border-color:#1677ff}
+  /* 右侧信息 */
+  .info{flex:1;background:#fff;padding:24px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  h1{font-size:24px;font-weight:600;margin-bottom:12px}
+  .price{color:#ff4d4f;font-size:28px;font-weight:600;margin-bottom:20px}
+  .row{display:flex;align-items:center;gap:12px;margin-bottom16px}
+  .row label{font-size:14px;color:#666;width:60px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:32px;height:32px;border:1px solid #d9d9d9;background:#fff;border-radius:4px;cursor:pointer}
+  .qty input{width:60px;height:32px;text-align:center;border:1px solid #d9d9d9;border-radius:4px}
+  .actions{display:flex;gap:12px;margin-top:24px}
+  .actions button{height:48px;border:0;border-radius:4px;font-size:16px;cursor:pointer}
+  .cart{width:160px;background:#ffa940;color:#fff}
+  .buy{width:160px;background:#1677ff;color:#fff}
+  /* 详情 tabs */
+  .detail{margin-top:32px;background:#fff;padding:24px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tabs{display:flex;gap:24px;border-bottom:1px solid #f0f0f0;margin-bottom:16px}
+  .tabs a{padding-bottom:8px;color:#333;text-decoration:none;font-weight:500}
+  .tabs a.active{color:#1677ff;border-bottom:2px solid #1677ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 左侧图库 -->
+  <div class="gallery">
+    <img class="main-img" id="mainImg" src="https://via.placeholder.com/500x500" alt="">
+    <div class="thumb-list">
+      <img class="thumb active" src="https://via.placeholder.com/80x80" onclick="document.getElementById('mainImg').src=this.src">
+      <img class="thumb" src="https://via.placeholder.com/80x80/1677ff" onclick="document.getElementById('mainImg').src=this.src">
+      <img class="thumb" src="https://via.placeholder.com/80x80/ffa940" onclick="document.getElementById('mainImg').src=this.src">
+    </div>
+  </div>
+
+  <!-- 右侧信息 -->
+  <div class="info">
+    <h1>示例商品名称</h1>
+    <div class="price">¥299</div>
+    <div class="row">
+      <label>数量</label>
+      <div class="qty">
+        <button onclick="qty.value=Math.max(1,qty.value-1)">-</button>
+        <input id="qty" value="1">
+        <button onclick="qty.value=parseInt(qty.value)+1">+</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="cart" onclick="console.log('加入购物车')">加入购物车</button>
+      <button class="buy" onclick="console.log('立即购买')">立即购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- 商品详情 -->
+<section class="detail">
+  <div class="tabs">
+    <a class="active" href="#">商品详情</a>
+    <a href="#">规格参数</a>
+    <a href="#">用户评价</a>
+  </div>
+  <p>这里是商品详细介绍，支持图文混排。</p>
+</section>
+</body>
+</html>

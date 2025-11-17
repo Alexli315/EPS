@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>报表配置 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{display:flex;height:100vh;background:#f3f3f3}
+  aside{width:200px;background:#001529;display:flex;flex-direction:column}
+  .logo{height:64px;line-height:64px;text-align:center;color:#fff;font-size:20px;font-weight:600}
+  nav{flex:1;padding:8px 0}
+  nav a{display:flex;align-items:center;gap:8px;padding:12px 20px;color:hsla(0,0%,100%,.65);text-decoration:none;font-size:14px;transition:color .2s}
+  nav a:hover,nav a.active{color:#fff;background:#1677ff}
+  main{flex:1;display:flex;flex-direction:column}
+  header{height:64px;background:#fff;padding:0 24px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .breadcrumb{font-size:14px;color:#666}
+  .content{flex:1;padding:24px;overflow-y:auto}
+  .card{background:#fff;border-radius:6px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:24px}
+  h4{margin-bottom:16px;font-weight:500}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .full{grid-column:1/-1}
+  .check-group{display:flex;flex-direction:column;gap:8px}
+  .check-group label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+  input[type=checkbox]{width:16px;height:16px}
+  .preview-table{width:100%;border:1px solid #f0f0f0;border-radius:4px;margin-top:12px}
+  th,td{padding:8px;font-size:13px;text-align:left}
+  th{background:#fafafa;font-weight:600}
+  tr{border-bottom:1px solid #f0f0f0}
+  .actions{text-align:right;margin-top:24px}
+  .btn{height:40px;padding:0 24px;border:0;border-radius:4px;font-size:14px;cursor:pointer}
+  .btn-primary{background:#1677ff;color:#fff}
+  .btn-secondary{background:#fff;border:1px solid #d9d9d9;margin-right:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">EPS Admin</div>
+  <nav>
+    <a href="adminMain.html">📊 仪表盘</a>
+    <a href="adminProductList.html">📦 商品管理</a>
+    <a href="adminOrderList.html">📋 订单管理</a>
+    <a href="adminUserList.html">👥 用户管理</a>
+    <a href="adminSalesReport.html">📈 销售报表</a>
+    <a class="active" href="#">📊 报表配置</a>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <div class="breadcrumb">销售报表 / 报表配置</div>
+  </header>
+
+  <div class="content">
+    <form class="form" onsubmit="return save()">
+      <!-- 维度选择 -->
+      <div class="card">
+        <h4>选择维度</h4>
+        <div class="check-group">
+          <label><input type="checkbox" checked> 时间（日/周/月）</label>
+          <label><input type="checkbox" checked> 商品分类</label>
+          <label><input type="checkbox"> 地区</label>
+          <label><input type="checkbox"> 客户类型</label>
+        </div>
+      </div>
+
+      <!-- 指标选择 -->
+      <div class="card">
+        <h4>选择指标</h4>
+        <div class="check-group">
+          <label><input type="checkbox" checked> 销售额</label>
+          <label><input type="checkbox" checked> 销售量</label>
+          <label><input type="checkbox"> 订单数</label>
+          <label><input type="checkbox"> 用户数</label>
+          <label><input type="checkbox"> 客单价</label>
+        </div>
+      </div>
+
+      <!-- 预览区域 -->
+      <div class="card full">
+        <h4>预览</h4>
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>分类</th>
+              <th>销售额</th>
+              <th>销售量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2024-11-15</td>
+              <td>数码</td>
+              <td>¥ 65,600</td>
+              <td>328</td>
+            </tr>
+            <tr>
+              <td>2024-11-15</td>
+              <td>服饰</td>
+              <td>¥ 51,200</td>
+              <td>256</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 操作栏 -->
+      <div class="actions full">
+        <button type="button" class="btn btn-secondary" onclick="history.back()">取消</button>
+        <button type="submit" class="btn btn-primary">保存模板</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<script>
+function save(){
+  if(confirm('确定保存当前配置？')){
+    location.href='adminSalesReport.html';
+  }
+  return false;
+}
+</script>
+</body>
+</html>

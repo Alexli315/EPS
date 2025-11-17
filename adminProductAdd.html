@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>添加商品 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{display:flex;height:100vh;background:#f3f3f3}
+  aside{width:200px;background:#001529;display:flex;flex-direction:column}
+  .logo{height:64px;line-height:64px;text-align:center;color:#fff;font-size:20px;font-weight:600}
+  nav{flex:1;padding:8px 0}
+  nav a{display:flex;align-items:center;gap:8px;padding:12px 20px;color:hsla(0,0%,100%,.65);text-decoration:none;font-size:14px;transition:color .2s}
+  nav a:hover,nav a.active{color:#fff;background:#1677ff}
+  main{flex:1;display:flex;flex-direction:column}
+  header{height:64px;background:#fff;padding:0 24px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .breadcrumb{font-size:14px;color:#666}
+  .content{flex:1;padding:24px;overflow-y:auto}
+  .card{background:#fff;border-radius:6px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .full{grid-column:1/-1}
+  label{font-size:14px;color:#666;margin-bottom:4px;display:block}
+  input,select,textarea{width:100%;padding:8px 12px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px}
+  textarea{resize:vertical;min-height:120px}
+  .upload{width:100%;height:180px;border:2px dashed #d9d9d9;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#999;cursor:pointer}
+  .upload img{max-width:100%;max-height:100%;object-fit:cover;border-radius:4px;display:none}
+  .actions{text-align:right;margin-top:24px}
+  .btn{height:40px;padding:0 24px;border:0;border-radius:4px;font-size:14px;cursor:pointer}
+  .btn-primary{background:#1677ff;color:#fff}
+  .btn-secondary{background:#fff;border:1px solid #d9d9d9;margin-right:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">EPS Admin</div>
+  <nav>
+    <a href="adminMain.html">📊 仪表盘</a>
+    <a class="active" href="adminProductList.html">📦 商品管理</a>
+    <a href="adminOrderList.html">📋 订单管理</a>
+    <a href="adminUserList.html">👥 用户管理</a>
+    <a href="adminSalesReport.html">📈 销售报表</a>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <div class="breadcrumb">商品管理 / 添加商品</div>
+  </header>
+
+  <div class="content">
+    <div class="card">
+      <form class="form" onsubmit="return save()">
+        <div>
+          <label>商品名称 *</label>
+          <input id="name" required placeholder="请输入商品名称">
+        </div>
+        <div>
+          <label>商品分类 *</label>
+          <select id="category" required>
+            <option value="">请选择分类</option>
+            <option>数码</option>
+            <option>服饰</option>
+            <option>生鲜</option>
+            <option>家居</option>
+          </select>
+        </div>
+        <div>
+          <label>售价 *</label>
+          <input id="price" type="number" min="0" step="0.01" required placeholder="0.00">
+        </div>
+        <div>
+          <label>库存 *</label>
+          <input id="stock" type="number" min="0" required placeholder="0">
+        </div>
+
+        <div class="full">
+          <label>商品图片</label>
+          <div class="upload" onclick="document.getElementById('imgInput').click()">
+            <span id="uploadText">点击或拖拽上传图片</span>
+            <img id="preview" alt="">
+          </div>
+          <input id="imgInput" type="file" accept="image/*" style="display:none" onchange="previewImg(this)">
+        </div>
+
+        <div class="full">
+          <label>商品描述</label>
+          <textarea id="desc" placeholder="请输入商品描述"></textarea>
+        </div>
+
+        <div class="full actions">
+          <button type="button" class="btn btn-secondary" onclick="history.back()">取消</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script>
+function previewImg(input){
+  const file=input.files[0];
+  if(!file)return;
+  const url=URL.createObjectURL(file);
+  document.getElementById('preview').src=url;
+  document.getElementById('preview').style.display='block';
+  document.getElementById('uploadText').style.display='none';
+}
+function save(){
+  // 简单校验
+  if(!document.getElementById('name').value.trim()){alert('请输入商品名称');return false;}
+  if(confirm('确定保存商品？')){
+    // 实际场景：提交后端
+    location.href='adminProductList.html';
+  }
+  return false;
+}
+</script>
+</body>
+</html>

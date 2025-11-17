@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我的订单 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{background:#f3f3f3}
+  .top-bar{display:flex;gap:12px;padding:16px 40px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .top-bar input{flex:1;max-width:240px;height:36px;padding:0 12px;border:1px solid #d9d9d9;border-radius:4px}
+  .tabs{display:flex;gap:16px}
+  .tabs a{padding:6px 12px;border-radius:4px;font-size:14px;color:#333;text-decoration:none}
+  .tabs a.active{color:#fff;background:#1677ff}
+  .container{padding:24px 40px;max-width:1200px;margin:auto}
+  .order-card{background:#fff;border-radius:6px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid #f0f0f0;font-size:14px}
+  .status{padding:4px 10px;border-radius:4px;font-size:12px;color:#fff}
+  .status.unpaid{background:#ff4d4f}
+  .status.shipped{background:#ffa940}
+  .status.completed{background:#52c41a}
+  .product{display:flex;gap:12px;padding:12px 20px}
+  .product img{width:80px;height:80px;object-fit:cover;border-radius:4px}
+  .info{flex:1}
+  .name{font-size:15px;margin-bottom:4px}
+  .qty-price{font-size:13px;color:#666}
+  .footer{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid #f0f0f0}
+  .total{font-size:15px}
+  .total .num{color:#ff4d4f;font-weight:600}
+  .footer button{height:32px;padding:0 16px;border:1px solid #d9d9d9;background:#fff;border-radius:4px;font-size:13px;cursor:pointer}
+  .footer button.primary{border-color:#1677ff;color:#1677ff}
+  .pagination{display:flex;justify-content:flex-end;gap:8px;padding:16px 0}
+  .pagination button{min-width:32px;height:32px;border:1px solid #d9d9d9;background:#fff;border-radius:4px;cursor:pointer}
+  .pagination .active{background:#1677ff;color:#fff;border-color:#1677ff}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="tabs">
+    <a class="active" href="#">全部</a>
+    <a href="#">待付款</a>
+    <a href="#">待发货</a>
+    <a href="#">已完成</a>
+  </div>
+  <input placeholder="搜索订单编号">
+</div>
+
+<div class="container">
+  <!-- 订单卡片 -->
+  <div class="order-card">
+    <div class="header">
+      <span>订单号：2024111500001</span>
+      <span class="status unpaid">待付款</span>
+    </div>
+    <div class="product">
+      <img src="https://via.placeholder.com/80x80" alt="">
+      <div class="info">
+        <div class="name">示例商品 1</div>
+        <div class="qty-price">数量：2　¥199.00</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="total">合计：<span class="num">¥398.00</span></div>
+      <button class="primary" onclick="location.href='orderDetail.html'">查看详情</button>
+      <button onclick="cancelOrder(this)">取消订单</button>
+    </div>
+  </div>
+
+  <!-- 更多卡片可复制 -->
+</div>
+
+<div class="pagination">
+  <button>上一页</button>
+  <button class="active">1</button>
+  <button>2</button>
+  <button>3</button>
+  <button>下一页</button>
+</div>
+
+<script>
+function cancelOrder(btn){
+  if(confirm('确定取消订单？')) btn.closest('.order-card').remove();
+}
+</script>
+</body>
+</html>

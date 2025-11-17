@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>个人中心 - EPS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  body{display:flex;height:100vh;background:#f3f3f3}
+  aside{width:200px;background:#fff;border-right:1px solid #e6e6e6;padding:24px 0}
+  aside a{display:block;padding:12px 24px;color:#333;text-decoration:none;font-size:15px}
+  aside a.active{color:#1677ff;background:#f0f7ff}
+  main{flex:1;padding:32px 40px}
+  .card{background:#fff;border-radius:6px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  h3{margin-bottom:20px;font-weight:500}
+  .row{display:flex;gap:20px;margin-bottom:16px}
+  .row label{width:80px;font-size:14px;line-height:40px;color:#666}
+  .row input{flex:1;height:40px;padding:0 12px;border:1px solid #d9d9d9;border-radius:4px}
+  button{width:120px;height:40px;border:0;border-radius:4px;background:#1677ff;color:#fff;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<aside>
+  <a class="active" href="#">基本信息</a>
+  <a href="#">地址管理</a>
+  <a href="orderList.html">订单历史</a>
+  <a href="#">修改密码</a>
+</aside>
+<main>
+  <div class="card">
+    <h3>基本信息</h3>
+    <div class="row">
+      <label>用户名</label>
+      <input id="username" value="jacksonLi">
+    </div>
+    <div class="row">
+      <label>邮箱</label>
+      <input id="email" value="jackson@example.com">
+    </div>
+    <div class="row">
+      <label>手机号</label>
+      <input id="phone" value="13800138000">
+    </div>
+    <button onclick="console.log('保存用户信息')">保存</button>
+  </div>
+</main>
+</body>
+</html>
